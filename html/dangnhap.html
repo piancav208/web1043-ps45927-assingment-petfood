@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <title>PetFood - Đăng Nhập</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="asset/css/style.css">
+   <link rel="stylesheet" href="asset/css/login.css">
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="logo">
+          <i class="fas fa-paw fa-2x" style="color: tomato;"></i>
+          <h1>Pet<span>Food</span></h1>
+        </div>
+        <nav id="menu"></nav>
+
+      <div class="header-icon">
+                    <i class="fas fa-search"></i>
+                    <a href="giohang.html" onclick="toggleCart()" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i> Giỏ Hàng
+                        <span id="sl" class="cart-count">?</span>
+                    </a>
+                </div>
+      </div>
+    </div>
+  </header>
+  <!-- Main content -->
+  <div class="main-content">
+    <div class="auth-container">
+      <div class="auth-header">
+        <h2>Đăng Nhập</h2>
+        <p>Tham gia cộng đồng yêu thú cưng của chúng tôi</p>
+      </div>
+      <form class="auth-form" action="indez.html" onsubmit=" return kiemTra()">
+        <div class="form-group">
+        
+          <input type="text" id="user" placeholder="Tên đăng nhập" required>
+        </div>
+
+        <div class="form-group password-container">
+        
+          <input type="password" id="pass" placeholder="Mật khẩu" required>
+        </div>
+        <button type="submit" value="login" class="btn">Đăng Nhập</button>
+        <div class="auth-footer">
+          <p>Đã chưa có tài khoản? <a href="dangky.html">Đăng ký</a></p>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-container">
+        <div class="footer-box">
+          <h2>PetFood</h2>
+          <p>Cảm ơn bạn đã ghé thăm! Chúng tôi cam kết mang đến những sản phẩm chất lượng nhất cho thú cưng của bạn.</p>
+        </div>
+        <div class="footer-box">
+          <h2>Liên Hệ</h2>
+          <div class="contact">
+            <span><i class="fas fa-map-marker-alt"></i> 964 Quận 1, TP.Hồ Chí Minh, Việt Nam</span>
+            <span><i class="fas fa-phone"></i> +84 469 999 666</span>
+            <span><i class="fas fa-envelope"></i> support@petshop.com</span>
+            <span><i class="fas fa-clock"></i> Thứ 2 - Chủ nhật: 8:00 - 21:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script>
+    function kiemtra(){
+      // Kiểm tra email
+      let user = document.getElementById('user');
+      let pass = document.getElementById('pass');
+
+      //Kiểm tra email
+      if(user.value.length==0){
+        alert("Nhập Tên Tài Khoản");
+        return false;
+      }
+
+      //Kiểm tra pass
+      if(pass.value.length==0){
+        alert("Nhập Password");
+        return false;
+      }
+
+      // Kiểm tra user và pass
+      let arrUser = localStorage.getItem('arrUser');
+      if(arrUser == null){
+        arrUser = [];
+        alert("Chưa có user đăng ký");
+        window.location.href("dangky.html")
+      }else{
+        arrUser = JSON.parse(localStorage.getItem('arrUser'));
+      }
+
+      let flag = false;
+      let role='';
+      let name = '';
+      for (let i = 0; i < arrUser.length; i++) {
+        const ele = arrUser[i];
+        if (ele.email==user.value && ele.pw==pass.value) {
+            flag = true;
+            role = ele.role;
+            name = ele.name;
+            break;
+        } 
+      }
+      if(flag==true){
+        localStorage.setItem('Name',name);
+        localStorage.setItem('role',role);
+        return true;
+      }else{
+        alert("Đăng nhập thất bại");
+        return false;
+      }
+
+    }
+  </script>
+  <script src="asset/js/showmenu.js"></script>
+</body>
+
+</html>

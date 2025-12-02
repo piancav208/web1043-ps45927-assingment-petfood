@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chi Tiết Sản Phẩm - PetFood</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+     <link rel="stylesheet" href="asset/css/style.css">
+     <link rel="stylesheet" href="asset/css/chitiet.css">
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-paw fa-2x" style="color: tomato;"></i>
+                    <h1>Pet<span>Food</span></h1>
+                </div>
+                <nav id="menu"></nav>
+                
+               <div class="header-icon">
+                    <i class="fas fa-search"></i>
+                    <a href="giohang.html" onclick="toggleCart()" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i> Giỏ Hàng
+                        <span id="sl" class="cart-count">?</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CHI TIẾT SẢN PHẨM -->
+    <main class="container">
+        <div class="row">
+            <div class="product-image" id="hinh">
+                <!-- Hình lớn -->
+            </div>
+
+            <div class="thumbnail-list" id="dshinh">
+                <!-- Danh sách hình -->
+            </div>
+
+            <div class="product-info" id="sp">
+                <!-- Thông tin sản phẩm -->
+            </div>
+        </div>
+
+        <!-- SẢN PHẨM LIÊN QUAN -->
+        <section class="related-section">
+            <h2>Sản phẩm liên quan</h2>
+            <div class="row" id="splq">
+                <!-- Hiển thị sản phẩm liên quan -->
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-box">
+                    <h2>PetFood</h2>
+                    <p>Chúng tôi cam kết mang đến sản phẩm chất lượng cao nhất cho thú cưng của bạn.</p>
+                </div>
+                <div class="footer-box">
+                    <h2>Liên Hệ</h2>
+                    <div class="contact">
+                        <span><i class="fas fa-map-marker-alt"></i> 964 Quận 1, TP.Hồ Chí Minh</span>
+                        <span><i class="fas fa-phone"></i> +84 469 999 666</span>
+                        <span><i class="fas fa-envelope"></i> support@petshop.com</span>
+                        <span><i class="fas fa-clock"></i> 8:00 - 21:00 | Thứ 2 - Chủ Nhật</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT -->
+    <script src="asset/js/showmenu.js"></script>
+    <script src="asset/js/giohang.js"></script>
+    <script src="asset/js/main.js"></script>
+    <script>
+        let url = window.location.search;
+        let params = new URLSearchParams(url);
+        let id= params.get('id');
+
+        // Tìm sản phẩm có id trong arrproducts
+        function timsp(id){
+            for (let i = 0; i < arrPro.length; i++) {
+                const ele = arrPro[i];
+                if(ele.id==id){
+                    return ele;
+                }
+            }
+        }
+        let pro = timsp(id);
+
+        //Hiển thị hình lớn
+        hienthihinhlon(pro.img[0]);
+
+        // Hiển thị chi tiết sản phẩm
+        let obj = JSON.stringify(pro);
+        document.getElementById('sp').innerHTML = `<h2>${pro.name}</h2>
+                                                    <p class="price">Giá: ${Intl.NumberFormat("en-US").format(pro.price)} ₫</p>
+                                                    <p class="desc">
+                                                    ${pro.desc}
+                                                    </p>
+                                                    <div class="btn-group">
+                                                      <input type="number" class="qty-input" value="1" min="1">
+                                                      <button class="add-cart-button" onclick='addCart(this,${obj})'>+</button>
+                                                      <button class="buy-button">Mua ngay</button>
+                                                    </div>`;
+        // Hiển thị sản phẩm liên quan
+        let arrsplq = [];
+        for (let i = 0; i < arrPro.length; i++) {
+            const ele = arrPro[i];
+            if((pro.iddm==ele.iddm) && (pro.id!=ele.id)){
+                arrsplq.push(ele);
+            }
+        }     
+        showpro(arrsplq,document.getElementById('splq'));   
+        
+        //Hiển thị ds hình
+        let dshinh='';
+        for (let i = 0; i < pro.img.length; i++) {
+            const ele = pro.img[i];
+            dshinh += `<img src="asset/img/${ele}" alt="" onclick="hienthihinhlon('${ele}')">`;
+        }
+
+        document.getElementById('dshinh').innerHTML = dshinh;
+
+        function hienthihinhlon(hinh){
+            document.getElementById('hinh').innerHTML = `<img src="asset/img/${hinh}" alt="Tên sản phẩm">`;
+        }
+    </script>
+</body>
+</html>

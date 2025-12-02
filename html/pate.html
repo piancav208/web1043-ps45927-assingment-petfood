@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="asset/css/style.css">
+    <title>PetFood - Thức Ăn Ướt</title>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-paw fa-2x" style="color: tomato;"></i>
+                    <h1>Pet<span>Food</span></h1>
+                </div>
+                 <nav id="menu"></nav>
+             <div class="header-icon">
+                    <i class="fas fa-search"></i>
+                    <a href="giohang.html" onclick="toggleCart()" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i> Giỏ Hàng
+                        <span id="sl" class="cart-count">?</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sản phẩm - container -->
+     
+    <div class="products-container">
+        <div><h2>Thức Ăn Ướt</h2>
+        <div class="row" id="pate">
+            <!-- hien thi pate  -->
+        </div>
+        </div>
+    </div>
+    </div>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-box">
+                    <h2>PetFood</h2>
+                    <p>Cảm ơn bạn đã ghé thăm! Chúng tôi cam kết mang đến những sản phẩm chất lượng nhất cho thú cưng
+                        của bạn.</p>
+                </div>
+                <div class="footer-box">
+                    <h2>Liên Hệ</h2>
+                    <div class="contact">
+                        <span><i class="fas fa-map-marker-alt"></i> 964 Quận 1, TP.Hồ Chí Minh, Việt Nam</span>
+                        <span><i class="fas fa-phone"></i> +84 469 999 666</span>
+                        <span><i class="fas fa-envelope"></i> support@petshop.com</span>
+                        <span><i class="fas fa-clock"></i> Thứ 2 - Chủ nhật: 8:00 - 21:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="asset/js/main.js"></script>
+     <script src="asset/js/showmenu.js"></script>
+    <script>
+        showspPate();
+    
+    </script>
+</body>
+
+</html>

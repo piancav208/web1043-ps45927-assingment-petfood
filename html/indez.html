@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="asset/css/style.css">
+    <script src="asset/js/banner.js"></script>
+    <title>PetFood - Thức ăn chất lượng cho thú cưng</title>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-paw fa-2x" style="color: tomato;"></i>
+                    <h1>Pet<span>Food</span></h1>
+                </div>
+
+                <nav id="menu"></nav>
+                <div class="header-icon">
+                    <i class="fas fa-search"></i>
+                    <a href="giohang.html" onclick="toggleCart()" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i> Giỏ Hàng
+                        <span id="sl" class="cart-count">?</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Slideshow -->
+
+    <div id="banner">
+        <!-- Hien thi banner -->
+        <button class="prev" onclick="plusSlides(-1)">❮</button>
+        <button class="next" onclick="plusSlides(1)">❯</button>
+    </div>
+
+    <!-- Sản phẩm mới -->
+    <section>
+        <div class="container">
+            <h1>Sản Phẩm Mới</h1>
+
+            <div class="products-container">
+                <div class="row" id="new">
+                    <!-- Hien thi san pham moi -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Được yêu thích -->
+    <section>
+        <div class="container">
+            <h1>Sản Phẩm Hot</h1>
+            <div class="products-container">
+                <div class="row" id="hot">
+                    <!-- Hien thi san pham hot -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-box">
+                    <h2>PetFood</h2>
+                    <p>Cảm ơn bạn đã ghé thăm! Chúng tôi cam kết mang đến những sản phẩm chất lượng nhất cho thú cưng
+                        của bạn.</p>
+                </div>
+                <div class="footer-box">
+                    <h2>Liên Hệ</h2>
+                    <div class="contact">
+                        <span><i class="fas fa-map-marker-alt"></i> 964 Quận 1, TP.Hồ Chí Minh, Việt Nam</span>
+                        <span><i class="fas fa-phone"></i> +84 469 999 666</span>
+                        <span><i class="fas fa-envelope"></i> support@petshop.com</span>
+                        <span><i class="fas fa-clock"></i> Thứ 2 - Chủ nhật: 8:00 - 21:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="asset/js/main.js"></script>
+    <script src="asset/js/showmenu.js"></script>
+    <script>
+        showHot();
+        showNew();
+        hienthi(0);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+/* Container chính */
+.main-content {
+  padding: 40px 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+  background: #f9f9f9;
+  box-sizing: border-box;
+}
+
+/* Khung form */
+.auth-container {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 450px;
+  overflow: hidden;
+}
+
+/* Header form */
+.auth-header {
+  background: tomato;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+.auth-header h2 {
+  font-size: 26px;
+  margin-bottom: 5px;
+}
+.auth-header p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* Nội dung form */
+.auth-form {
+  padding: 25px;
+}
+.form-group {
+  margin-bottom: 18px;
+}
+.form-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 1.4;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+}
+.form-group input:focus {
+  border-color: tomato;
+  outline: none;
+}
+
+/* Nút đăng ký */
+button#dangky {
+  width: 100%;
+  padding: 12px;
+  background: tomato;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+button#dangky:hover {
+  background: #e74c3c;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Footer form */
+.auth-footer {
+  text-align: center;
+  padding: 15px;
+  font-size: 15px;
+  color: #555;
+  border-top: 1px solid #eee;
+}
+.auth-footer a {
+  color: tomato;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive cho màn hình nhỏ */
+@media (max-width: 500px) {
+  .main-content {
+    padding: 20px 10px;
+  }
+  .auth-container {
+    max-width: 100%;
+  }
+}
